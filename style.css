@@ -1,0 +1,417 @@
+/* =============================================
+ACREPEAK STUDIOS - PREMIUM STYLESHEET
+Theme: Luxury Real Estate Digital Architecture
+Colors: Midnight Navy, Champagne Gold, Pearl White
+=============================================
+*/
+
+:root {
+    --primary-color: #0a1128;      /* Deep Midnight */
+    --accent-color: #c5a059;       /* Champagne Gold */
+    --accent-light: #e2c99d;
+    --text-dark: #1a1a1a;
+    --text-light: #f8f9fa;
+    --text-muted: #6c757d;
+    --bg-light: #f4f7f6;
+    --white: #ffffff;
+    --black: #050505;
+    --transition-smooth: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    --transition-fast: all 0.3s ease;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* 1. GLOBAL RESET & BASE STYLES */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .serif {
+    font-family: 'Playfair Display', serif;
+}
+
+.section-padding {
+    padding: 120px 0;
+}
+
+.py-100 {
+    padding: 100px 0;
+}
+
+.tracking-widest {
+    letter-spacing: 0.2em;
+}
+
+.text-gradient {
+    background: linear-gradient(45deg, var(--accent-color), var(--accent-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* 2. CUSTOM SCROLLBAR */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--primary-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 10px;
+}
+
+/* 3. NAVIGATION */
+#mainNav {
+    padding: 20px 0;
+    transition: var(--transition-smooth);
+    background: transparent;
+}
+
+#mainNav.navbar-shrink {
+    padding: 10px 0;
+    background: rgba(10, 17, 40, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+}
+
+.brand-text span {
+    color: var(--accent-color);
+}
+
+.nav-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 15px;
+    transition: var(--transition-fast);
+}
+
+.nav-link:hover {
+    color: var(--accent-color) !important;
+}
+
+/* 4. HERO SECTION & ANIMATIONS */
+.hero-section {
+    background: linear-gradient(rgba(10, 17, 40, 0.8), rgba(10, 17, 40, 0.8)), 
+                url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, var(--primary-color) 100%);
+    opacity: 0.6;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.mouse {
+    width: 25px;
+    height: 45px;
+    border: 2px solid var(--white);
+    border-radius: 20px;
+    position: relative;
+}
+
+.mouse::before {
+    content: "";
+    width: 4px;
+    height: 8px;
+    background: var(--accent-color);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 8px;
+    border-radius: 2px;
+    animation: scrollMouse 2s infinite;
+}
+
+@keyframes scrollMouse {
+    0% { opacity: 1; top: 8px; }
+    100% { opacity: 0; top: 25px; }
+}
+
+/* 5. SERVICE CARDS (MICRO-ZOOM) */
+.service-box {
+    border: 1px solid #eee;
+    transition: var(--transition-smooth);
+    border-radius: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.service-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: var(--primary-color);
+    transition: var(--transition-smooth);
+    border-radius: 20px;
+    z-index: -1;
+}
+
+.service-box:hover {
+    transform: translateY(-15px) scale(1.02); /* Micro-Zoom effect */
+    color: var(--white) !important;
+    border-color: var(--primary-color);
+}
+
+.service-box:hover::before {
+    height: 100%;
+}
+
+.service-box:hover .text-muted, 
+.service-box:hover p {
+    color: rgba(255,255,255,0.7) !important;
+}
+
+.service-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--bg-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    transition: var(--transition-fast);
+}
+
+.service-box:hover .service-icon {
+    background: var(--accent-color);
+    color: var(--white);
+}
+
+/* 6. PORTFOLIO GRID */
+.portfolio-card {
+    height: 450px;
+    cursor: pointer;
+}
+
+.luxury-height {
+    height: 550px;
+}
+
+.img-full {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.portfolio-card:hover .img-full {
+    transform: scale(1.15); /* Deep Micro-Zoom */
+}
+
+.portfolio-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(10, 17, 40, 0.9) 0%, transparent 70%);
+    opacity: 0.9;
+    transition: var(--transition-smooth);
+}
+
+/* 7. TECH STACK (LAYERED IMAGES) */
+.tech-card-stack {
+    height: 500px;
+    position: relative;
+}
+
+.tech-img-1 {
+    width: 80%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    border: 10px solid var(--white);
+}
+
+.tech-img-2 {
+    width: 70%;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 1;
+    filter: brightness(0.5);
+}
+
+/* 8. PROCESS STEPS */
+.process-row {
+    position: relative;
+}
+
+.step-number {
+    font-size: 4rem;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent-color);
+    margin-bottom: -20px;
+    opacity: 0.3;
+    transition: var(--transition-smooth);
+}
+
+.process-step:hover .step-number {
+    opacity: 1;
+    transform: translateY(-10px);
+    color: var(--accent-color);
+}
+
+/* 9. PRICING MODELS */
+.pricing-card {
+    transition: var(--transition-smooth);
+    background: var(--white);
+}
+
+.featured-plan {
+    border: 2px solid var(--accent-color);
+    transform: scale(1.05);
+    z-index: 5;
+}
+
+.popular-badge {
+    position: absolute;
+    top: 20px;
+    right: -35px;
+    background: var(--accent-color);
+    color: var(--white);
+    padding: 5px 40px;
+    transform: rotate(45deg);
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.pricing-card:hover {
+    box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+}
+
+/* 10. TESTIMONIALS */
+#testimonials {
+    background-image: radial-gradient(circle at 20% 50%, rgba(197, 160, 89, 0.1) 0%, transparent 50%);
+}
+
+.grayscale {
+    filter: grayscale(100%);
+    transition: var(--transition-smooth);
+}
+
+.carousel-item:hover .grayscale {
+    filter: grayscale(0%);
+}
+
+/* 11. FAQ ACCORDION */
+.accordion-button:not(.collapsed) {
+    color: var(--accent-color);
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.accordion-button::after {
+    filter: brightness(0);
+}
+
+/* 12. CONTACT FORM CUSTOMIZATION */
+.form-control:focus {
+    box-shadow: none;
+    border-color: var(--accent-color) !important;
+}
+
+.form-select:focus {
+    box-shadow: none;
+    border-color: var(--accent-color);
+}
+
+/* 13. FOOTER & BUTTONS */
+.btn-primary {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--white);
+    font-weight: 600;
+    transition: var(--transition-fast);
+}
+
+.btn-primary:hover {
+    background-color: #b08e4a;
+    border-color: #b08e4a;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3);
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a:hover {
+    color: var(--accent-color) !important;
+    padding-left: 5px;
+}
+
+/* 14. RESPONSIVE OVERRIDES */
+@media (max-width: 991.98px) {
+    .section-padding { padding: 80px 0; }
+    .display-1 { font-size: 3.5rem; }
+    .featured-plan { transform: scale(1); }
+    .tech-card-stack { height: 400px; margin-bottom: 50px; }
+}
+
+@media (max-width: 767.98px) {
+    .display-1 { font-size: 2.5rem; }
+    .hero-section { text-align: center; }
+}
+
+/* 15. UTILITIES */
+.title-underline {
+    width: 80px;
+    height: 4px;
+    background: var(--accent-color);
+    margin-top: 20px;
+}
+
+.shadow-hover:hover {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+/* 16. MICRO-ZOOM CLASS (Reusable) */
+.zoom-effect {
+    overflow: hidden;
+}
+.zoom-effect img {
+    transition: var(--transition-smooth);
+}
+.zoom-effect:hover img {
+    transform: scale(1.1);
+}
